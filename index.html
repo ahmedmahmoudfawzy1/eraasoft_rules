@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EraaSoft Rules</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f7fc;
+        --card: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --primary: #0a72d1;
+        --primary-dark: #063f92;
+        --accent: #f5a800;
+        --border: #e3e9f2;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Cairo", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.9;
+      }
+
+      .container {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      header {
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      header .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+
+      .logo {
+        font-weight: 800;
+        font-size: 1.35rem;
+        color: var(--primary-dark);
+        text-decoration: none;
+        direction: ltr;
+      }
+
+      .logo span {
+        font-weight: 400;
+        color: var(--primary);
+      }
+
+      .contact-btn {
+        background: var(--primary);
+        color: #fff;
+        padding: 6px 18px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 0.95rem;
+      }
+
+      /* Hero */
+      .hero {
+        background: linear-gradient(160deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: #fff;
+        text-align: center;
+        padding: 64px 0 56px;
+      }
+
+      .hero h1 {
+        font-size: 2.4rem;
+        font-weight: 800;
+        line-height: 1.5;
+      }
+
+      .hero h1 .brand {
+        color: var(--accent);
+      }
+
+      .hero p {
+        opacity: 0.9;
+        margin-top: 8px;
+      }
+
+      /* Table of contents */
+      .toc {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin: -24px auto 36px;
+        position: relative;
+      }
+
+      .toc a {
+        background: var(--card);
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 12px rgba(6, 63, 146, 0.08);
+        color: var(--text);
+        text-decoration: none;
+        padding: 6px 16px;
+        border-radius: 999px;
+        font-size: 0.92rem;
+        transition: 0.2s;
+      }
+
+      .toc a:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      /* Sections */
+      section {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 28px 32px;
+        margin-bottom: 20px;
+        scroll-margin-top: 80px;
+      }
+
+      section h2 {
+        font-size: 1.35rem;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--primary-dark);
+      }
+
+      section h2 .num {
+        background: var(--accent);
+        color: var(--primary-dark);
+        min-width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        font-size: 1rem;
+        font-weight: 800;
+      }
+
+      section ul {
+        padding-right: 22px;
+      }
+
+      section li {
+        margin-bottom: 8px;
+      }
+
+      section ul ul {
+        margin-top: 6px;
+        list-style: circle;
+      }
+
+      section p {
+        margin-bottom: 10px;
+      }
+
+      .highlight {
+        color: var(--primary);
+        font-weight: 700;
+      }
+
+      /* Intro */
+      .intro p + p {
+        border-top: 1px solid var(--border);
+        padding-top: 14px;
+        margin-top: 14px;
+      }
+
+      /* Closing quote */
+      .quote {
+        background: var(--primary-dark);
+        color: #fff;
+        text-align: center;
+        font-size: 1.15rem;
+        font-weight: 600;
+        border: none;
+      }
+
+      .quote strong {
+        color: var(--accent);
+      }
+
+      /* Agreement */
+      .agreement {
+        border-right: 5px solid var(--accent);
+      }
+
+      /* Contact */
+      .branches {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+        margin-top: 8px;
+      }
+
+      .branch {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 16px;
+        text-align: center;
+      }
+
+      .branch .city {
+        font-weight: 700;
+        color: var(--primary-dark);
+      }
+
+      .branch a {
+        color: var(--primary);
+        text-decoration: none;
+        direction: ltr;
+        display: inline-block;
+        font-weight: 600;
+      }
+
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+        padding: 32px 0;
+      }
+
+      @media (max-width: 600px) {
+        .hero h1 {
+          font-size: 1.8rem;
+        }
+        section {
+          padding: 22px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <a href="#" class="logo">Eraa<span>Soft</span></a>
+        <a href="#contact" class="contact-btn">للشكاوى والاستفسارات</a>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="container">
+        <h1>بنود الالتحاق بدبلومات <span class="brand">EraaSoft</span></h1>
+        <p>اقرأ البنود كويس قبل التسجيل في الدبلومة</p>
+      </div>
+    </div>
+
+    <main class="container">
+      <nav class="toc">
+        <a href="#intro">تمهيدي</a>
+        <a href="#rights">ضمان حقوق المتدرب</a>
+        <a href="#commitment">ضمان التزام المتدرب</a>
+        <a href="#satisfaction">ضمان رضا المتدرب</a>
+        <a href="#refund">سياسة الاسترداد</a>
+        <a href="#postpone">سياسة التأجيل</a>
+        <a href="#academy">ضمان حقوق الأكاديمية</a>
+        <a href="#contact">التواصل</a>
+      </nav>
+
+      <section id="intro" class="intro">
+        <h2>تمهيدي</h2>
+        <p>
+          <span class="highlight">EraaSoft</span> هي أكاديمية متخصصة لتأهيل الشباب العربي في المجالات البرمجية المختلفة لبناء كارير في المسار التقني من خلال تدريبات عملية وبناء المهارات الناعمة وتوفير
+          محتوى تقني متطور ومتوافق مع تحديات سوق العمل.
+        </p>
+        <p>
+          تتمحور <span class="highlight">رؤيتنا</span> حول النهوض بالمجتمع المصري والعربي في مجال البرمجة وعلوم الكمبيوتر من خلال تخريج كوادر برمجية قادرة على الاندماج والإبداع في كل مجالات
+          التكنولوجيا الحديثة والمساهمة العلمية في تطور صناعة البرمجيات على المستوى المحلي والدولي، وذلك من خلال تواجد الأكاديمية في مقدمة الكيانات الرائدة في مجال صناعة الـ software بتوجهات وأفكار
+          عربية خالصة، وذلك من خلال بناء شبكة من الشراكات مع شركاء متخصصين في المهارات المهنية واللغات، لنقدم لسوق العمل محترفًا جاهزًا للتحديات الدائمة.
+        </p>
+      </section>
+
+      <section id="rights">
+        <h2><span class="num">1</span> ضمان حقوق المتدرب</h2>
+        <ul>
+          <li>تلتزم الأكاديمية بتقديم المحتوى التدريبي المتفق عليه وفق أعلى معايير الجودة والتحديث المستمر.</li>
+          <li>تلتزم الأكاديمية بتوفير مدربين مؤهلين وبيئة تعليمية مناسبة تساعد المتدرب على تحقيق أفضل نتائج ممكنة.</li>
+          <li>تلتزم الأكاديمية بتوفير بيئة تعليمية احترافية، وعلى المتدرب الالتزام بالسلوك اللائق داخل وخارج المحاضرات.</li>
+          <li>
+            تلتزم الأكاديمية بتقديم الدعم الفني والتعليمي خلال مدة الدبلومة وفق النظام المحدد والذي يتمثل في:
+            <ul>
+              <li>فريق المتابعة والدعم.</li>
+              <li>المنصة الداخلية للمحاضرات والـ Tasks ومتابعة التقييم الدوري.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section id="commitment">
+        <h2><span class="num">2</span> ضمان التزام المتدرب</h2>
+        <ul>
+          <li>يلتزم المتدرب بحضور المحاضرات في مواعيدها المحددة، لضمان تحقيق الاستفادة الكاملة من الدبلومة.</li>
+          <li>يحصل المتدرب على شهادة إتمام الدبلومة في حالة اجتيازه التقييم النهائي بنسبة لا تقل عن 75% أو وفقًا لمعايير التقييم التي تحددها الإدارة.</li>
+          <li>يلتزم المتدرب ببذل الجهد الشخصي في التعلم والتطبيق، حيث تعتمد النتائج بشكل أساسي على اجتهاده.</li>
+          <li>
+            في حالة غياب المتدرب أو عدم تنفيذ الـ Tasks المطلوبة لـ 3 محاضرات متتالية، يحق للإدارة اتخاذ الإجراءات المناسبة، وذلك في حال عدم تقديم المتدرب أسباب مقبولة أو مبررات كافية للإدارة، وقد
+            يشمل ذلك منعه من حضور التطبيق العملي.
+          </li>
+        </ul>
+      </section>
+
+      <section id="satisfaction">
+        <h2><span class="num">3</span> ضمان رضا المتدرب</h2>
+        <p>تحرص الأكاديمية على تقديم تجربة تعليمية متميزة، وفي حالة عدم رضا المتدرب بعد حضور أول محاضرة، يتم التعامل مع الأمر وفقًا للآتي:</p>
+        <ul>
+          <li>
+            في حالة عدم الرضا عن المدرب:
+            <ul>
+              <li>إذا كان ذلك بناءً على اتفاق جماعي من أغلب المتدربين، يتم اتخاذ قرار بتغيير المدرب.</li>
+              <li>إذا كان السبب فرديًا، يتم نقل المتدرب إلى مجموعة أخرى مع مدرب مختلف.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section id="refund">
+        <h2><span class="num">4</span> سياسة الاسترداد</h2>
+        <ul>
+          <li>يحق للمتدرب استرداد كامل المبلغ المدفوع في حالة إلغاء الحجز قبل موعد بداية الدبلومة بـ 5 أيام على الأقل.</li>
+          <li>يتم تقديم طلب الاسترداد من قبل فريق الدعم والمتابعة إلى إدارة الحسابات.</li>
+          <li>
+            يتم قبول الطلب إذا كان متوافقًا مع شروط الاسترداد المذكورة في البنود السابقة "قبل البداية بـ 5 أيام أو الحالات المذكورة في البند <a href="#satisfaction" class="highlight">الثالث</a>".
+          </li>
+          <li>يتم إرسال المبلغ المتفق عليه في الاسترداد خلال 5 أيام عمل من إرسال طلب الاسترداد من فريق الدعم والمتابعة إلى إدارة الحسابات.</li>
+        </ul>
+      </section>
+
+      <section id="postpone">
+        <h2><span class="num">5</span> سياسة التأجيل</h2>
+        <ul>
+          <li>
+            يحق للمتدرب تأجيل الدبلومة لمرة واحدة فقط مجانًا في الحالات القهرية (حالة وفاة من الدرجة الأولى – مرض شديد – حادث)، مع تقديم مستندات رسمية تثبت ذلك بشرط التأكد من سداد كافة المستحقات
+            المادية للدبلومة قبل التأجيل.
+          </li>
+          <li>
+            في حالة طلب المتدرب تأجيل الدبلومة بعد بدء الدبلومة ولغير الأسباب القهرية الموضحة في النقطة السابقة، يتم احتساب رسوم تأجيل قدرها:
+            <ul>
+              <li><strong>25%</strong> من قيمة الدبلومة في حالة طلب التأجيل بعد أول أسبوعين، على أن يتم سدادها قبل الالتحاق بالموعد الجديد المؤجل.</li>
+              <li><strong>50%</strong> من قيمة الدبلومة في حالة طلب التأجيل بعد أول شهر، على أن يتم سدادها قبل الالتحاق بالموعد الجديد المؤجل.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section id="academy">
+        <h2><span class="num">6</span> ضمان حقوق الأكاديمية</h2>
+        <ul>
+          <li>جميع المواد التعليمية المقدمة هي ملكية خاصة للأكاديمية، ولا يجوز إعادة نشرها أو تداولها بأي شكل دون إذن رسمي من الإدارة.</li>
+          <li>الدعم المقدم يكون في إطار الدبلومة فقط ولا يشمل تنفيذ مشاريع أو مهام بدلًا من المتدرب.</li>
+          <li>يحق للأكاديمية إيقاف اشتراك أي متدرب دون استرداد أي مبلغ مالي في حالة الإخلال بالسلوك الأخلاقي أو السلوك غير اللائق، وذلك لضمان الحفاظ على بيئة تعليمية آمنة وسوية.</li>
+          <li>يحق للأكاديمية تعديل مواعيد المحاضرات عند الضرورة مع ضمان الرضا التام للمتدربين.</li>
+          <li>يحق للأكاديمية تغيير المدرب في حالة الظروف القهرية مع ضمان الرضا التام للمتدربين بحيث نضمن استمرار نفس المحتوى التعليمي بنفس الجودة.</li>
+        </ul>
+      </section>
+
+      <section class="quote">
+        رحلتك معانا مش مجرد دراسة، لكنها خطوة حقيقية نحو مستقبلك، وإحنا معاك في كل مرحلة، بندعمك ونوجهك لحد ما تحقق هدفك، لأن هدفنا دايمًا إننا <strong>بنساعدك توصل لحلمك.</strong>
+      </section>
+
+      <section class="agreement">
+        <h2>الإقرار والموافقة</h2>
+        <p>بالتسجيل في الدبلومة، يُقر المتدرب بموافقته الكاملة على جميع البنود الواردة في هذه اللائحة.</p>
+      </section>
+
+      <section id="contact">
+        <h2>للشكاوى والاستفسارات</h2>
+        <div class="branches">
+          <div class="branch">
+            <div class="city">الدقي</div>
+            <a href="tel:01000146743">01000146743</a>
+          </div>
+          <div class="branch">
+            <div class="city">مدينة نصر</div>
+            <a href="tel:01068268354">01068268354</a>
+          </div>
+          <div class="branch">
+            <div class="city">الإسكندرية</div>
+            <a href="tel:01106716716">01106716716</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>© EraaSoft — جميع الحقوق محفوظة</footer>
+  </body>
+</html>
